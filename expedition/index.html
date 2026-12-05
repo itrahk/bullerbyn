@@ -306,6 +306,10 @@
             font-weight: bold;
             color: #b8332a;
         }
+        #quiz-overlay {
+            top: 45px;
+            height: calc(100% - 45px);
+        }
     </style>
 </head>
 <body>
@@ -378,7 +382,7 @@
         <div id="quiz-overlay" class="overlay-screen" style="display: none;">
             <div class="quiz-box">
                 <div style="font-size: 28px; margin-bottom: 4px;">📖❤️</div>
-                <div style="font-size: 12px; color: #b8332a; font-weight: bold; margin-bottom: 6px;">PYTANIE Z LEKTURY O DODATKOWE ŻYCIE!</div>
+                <div id="quiz-mode-title" style="font-size: 12px; color: #b8332a; font-weight: bold; margin-bottom: 6px;">PYTANIE Z LEKTURY O DODATKOWE ŻYCIE!</div>
                 <div id="quiz-question" class="quiz-question">Treść pytania</div>
                 <div id="quiz-answers" class="quiz-answers"></div>
             </div>
@@ -668,7 +672,7 @@
         const quizQuestions = new Array(
             {
                 q: 'Ile zagród znajdowało się w wiosce Bullerbyn?',
-                options: new Array('Trzy zagrody (Północna, Środkowa i Południowa)', 'Pięć zagród', 'Siedem zagród'),
+                options: new Array('Trzy zagrody', 'Pięć zagród', 'Siedem zagród'),
                 correct: 0
             },
             {
@@ -682,7 +686,7 @@
                 correct: 0
             },
             {
-                q: 'Jak miał na imię pies, którego Olle dostał od szewca Grzecznego?',
+                q: 'Jak miał na imię pies, którego dostał Olle?',
                 options: new Array('Burek', 'Albercik', 'Svipp'),
                 correct: 2
             },
@@ -692,7 +696,7 @@
                 correct: 0
             },
             {
-                q: 'Kto mieszkał w Zagrodzie Południowej razem z Lisą?',
+                q: 'Kto mieszkał w Zagrodzie Środkowej razem z Lisą?',
                 options: new Array('Britta i Anna', 'Lasse i Bosse', 'Olle i Kerstin'),
                 correct: 1
             },
@@ -705,13 +709,317 @@
                 q: 'Gdzie dzieci z Bullerbyn nocowały w stogu siana?',
                 options: new Array('Na wielkiej łące', 'W lesie za wsią', 'Na podwórku u dziadka'),
                 correct: 0
+            },
+            {
+                q: 'Ile zagród liczyło Bullerbyn?',
+                options: new Array('Dwie', 'Trzy', 'Cztery'),
+                correct: 1
+            },
+            {
+                q: 'Jak nazywały się trzy zagrody w Bullerbyn?',
+                options: new Array('Północna, Środkowa i Południowa', 'Górna, Dolna i Leśna', 'Duża, Mała i Stara'),
+                correct: 0
+            },
+            {
+                q: 'Kto jest narratorką książki „Dzieci z Bullerbyn”?',
+                options: new Array('Britta', 'Anna', 'Lisa'),
+                correct: 2
+            },
+            {
+                q: 'Jak mieli na imię dwaj starsi bracia Lisy?',
+                options: new Array('Lasse i Bosse', 'Olle i Lasse', 'Bosse i Olle'),
+                correct: 0
+            },
+            {
+                q: 'W której zagrodzie mieszkała Lisa ze swoimi braćmi?',
+                options: new Array('W Zagrodzie Północnej', 'W Zagrodzie Środkowej', 'W Zagrodzie Południowej'),
+                correct: 1
+            },
+            {
+                q: 'Jak miały na imię siostry mieszkające w Zagrodzie Północnej?',
+                options: new Array('Britta i Anna', 'Lisa i Anna', 'Britta i Kerstin'),
+                correct: 0
+            },
+            {
+                q: 'Jak nazywał się jedyny chłopiec mieszkający w Zagrodzie Południowej?',
+                options: new Array('Bosse', 'Olle', 'Lasse'),
+                correct: 1
+            },
+            {
+                q: 'Jak miała na imię młodsza siostrzyczka Ollego?',
+                options: new Array('Kerstin', 'Agda', 'Kristin'),
+                correct: 0
+            },
+            {
+                q: 'Jak wabił się pies, którego Olle dostał od szewca Grzecznego?',
+                options: new Array('Burek', 'Svipp', 'Reks'),
+                correct: 1
+            },
+            {
+                q: 'Czego dzieci zapomniały kupić w Wielkiej Wsi i musiały wracać trzy razy?',
+                options: new Array('Drożdży', 'Mleka', 'Cukierków'),
+                correct: 0
+            },
+            {
+                q: 'Jak nazywał się zły baran z pastwiska, przed którym dzieci uciekały na drzewo?',
+                options: new Array('Pontus', 'Albert', 'Ulrik'),
+                correct: 2
+            },
+            {
+                q: 'Jak wabiło się małe jagniątko Lisy, które karmiła z butelki?',
+                options: new Array('Pontus', 'Svipp', 'Kalle'),
+                correct: 0
+            },
+            {
+                q: 'Kogo dzieci z Bullerbyn nazywały swoim kochanym „Dziadziusiem”?',
+                options: new Array('Tatę Lisy', 'Dziadka Britty i Anny', 'Szewca Grzecznego'),
+                correct: 1
+            },
+            {
+                q: 'W jaki sposób dzieci z Bullerbyn przesyłały sobie sekrety między oknami?',
+                options: new Array('Przez sznurek rozciągnięty między domami', 'Przez gołębia pocztowego', 'Przez ukrytą dziuplę'),
+                correct: 0
+            },
+            {
+                q: 'Co dzieci znalazły w „skrzyni mędrców” na wyspie podczas zabawy w poszukiwanie skarbów?',
+                options: new Array('Stare monety i pierścionek', 'Złoty zegarek', 'Mapę Wielkiej Wsi'),
+                correct: 0
+            },
+            {
+                q: 'W jakim języku Lasse, Bosse i Olle zapisywali wiadomości w swojej tajnej księdze?',
+                options: new Array('W języku zbójeckim', 'Po angielsku', 'Od tyłu'),
+                correct: 0
+            },
+            {
+                q: 'Gdzie dzieci spały na sianie podczas letnich wakacji?',
+                options: new Array('W stogu siana i na strychu stodoły', 'W lesie pod namiotem', 'W domku na drzewie'),
+                correct: 0
+            },
+            {
+                q: 'Co Lasse złapał w jeziorze podczas wyprawy na raki, a co okazało się wielkim strachem?',
+                options: new Array('Wodnika (czyli przebranego tatę)', 'Wielkiego szczupaka', 'Starego buta'),
+                correct: 0
+            },
+            {
+                q: 'Dlaczego Olle wpadł do przerębla podczas jazdy na łyżwach?',
+                options: new Array('Chciał udowodnić, że lód w tym miejscu jest gruby', 'Gonił psa Svippa', 'Poślizgnął się na sankach'),
+                correct: 0
+            },
+            {
+                q: 'Jaki prezent urodzinowy dostała Lisa na swoje siódme urodziny?',
+                options: new Array('Własny pokój na piętrze', 'Małego kotka', 'Nowy rower'),
+                correct: 0
+            },
+            {
+                q: 'Gdzie chodziły do szkoły dzieci z Bullerbyn?',
+                options: new Array('Do Wielkiej Wsi', 'Do sąsiedniej zagrody', 'Uczyły się w domu'),
+                correct: 0
+            },
+            {
+                q: 'Jak nazywała się służąca w domu Lisy, Lassego i Bossego?',
+                options: new Array('Agda', 'Maja', 'Greta'),
+                correct: 0
+            },
+            {
+                q: 'Kogo dzieci z Bullerbyn odwiedzały w chatce za lasem i pomagały jej w porządkach?',
+                options: new Array('Babcię z chatki (staruszkę Kristin)', 'Panią nauczycielkę', 'Ciocię Jenny'),
+                correct: 0
+            },
+            {
+                q: 'Co Lasse zrobił z zębem Ollego, gdy ten spał?',
+                options: new Array('Wyrwał go nitką przywiązaną do klamki', 'Schował pod poduszkę', 'Pomalował na czerwono'),
+                correct: 0
+            },
+            {
+                q: 'Co dzieci robiły w Wigilię Bożego Narodzenia w lesie?',
+                options: new Array('Wybrały i ścięły choinkę oraz zawiesiły snopek owsa dla ptaków', 'Szukały śladów Świętego Mikołaja', 'Ulepiły ogromnego bałwana'),
+                correct: 0
+            },
+            {
+                q: 'Jak nazywał się kot, którego dzieci próbowały tresować?',
+                options: new Array('Mruczek', 'Måns', 'Filemon'),
+                correct: 1
+            },
+            {
+                q: 'Kto zakładał z Brittą i Anną „Szkołę dla lalek”?',
+                options: new Array('Lisa', 'Kerstin', 'Agda'),
+                correct: 0
+            },
+            {
+                q: 'Co chłopcy wyhodowali w swoich ogródkach zamiast kwiatów?',
+                options: new Array('Rzepę i marchewkę', 'Ziemniaki', 'Truskawki'),
+                correct: 0
+            },
+            {
+                q: 'Czego dzieci szukały w Wielkanoc, co ukrył dla nich zając wielkanocny?',
+                options: new Array('Pisanek i jajek ze słodyczami', 'Złotych monet', 'Nowych książek'),
+                correct: 0
+            },
+            {
+                q: 'Jak dzieci z Bullerbyn bawiły się w prima aprilis?',
+                options: new Array('Wkręcały dorosłych i kolegów żartami', 'Przebierały się za duchy', 'Chowały wszystkie buty w domu'),
+                correct: 0
+            },
+            {
+                q: 'Jak wabił się zły pies szewca Grzecznego, zanim Olle oswoił go i dostał na własność?',
+                options: new Array('Svipp (szewc nazywał go po prostu Psem)', 'Burek', 'Karo'),
+                correct: 0
+            },
+            {
+                q: 'Ile lat miała Lisa na początku książki, zanim obchodziła siódme urodziny?',
+                options: new Array('Sześć lat', 'Pięć lat', 'Siedem lat'),
+                correct: 0
+            },
+            {
+                q: 'Jak nazywał się parobek pracujący w Zagrodzie Środkowej u rodziców Lisy?',
+                options: new Array('Oskar', 'Kalle', 'Janne'),
+                correct: 0
+            },
+            {
+                q: 'Jak wabiła się ulubiona krowa Lisy w oborze Zagrody Środkowej?',
+                options: new Array('Różyczka', 'Łaciata', 'Gwiazdka'),
+                correct: 0
+            },
+            {
+                q: 'Co dokładnie robiły dzieci, aby oszukać panią nauczycielkę podczas egzaminu (popisu szkolnego)?',
+                options: new Array('Znały odpowiedzi na pamięć, bo uczyły się ich wcześniej wspólnie', 'Pisały ściągi na rękach', 'Podpowiadały sobie w języku zbójeckim'),
+                correct: 0
+            },
+            {
+                q: 'Jak nazywała się lalka Lisy, którą zabierała ze sobą niemal wszędzie?',
+                options: new Array('Bella', 'Zuzia', 'Maja'),
+                correct: 0
+            },
+            {
+                q: 'Dlaczego Lasse, Bosse i Olle uciekli z domu jako „zbójcy” tylko na kilka godzin?',
+                options: new Array('Zrobiło się ciemno, zimno i zgłodnieli', 'Znalazł ich tata Lisy', 'Zaatakował ich baran Ulrik'),
+                correct: 0
+            },
+            {
+                q: 'Co dzieci zrobiły z pieniędzmi zarobionymi za przerywanie rzepy?',
+                options: new Array('Kupiły słodycze w Wielkiej Wsi i podzieliły się nimi po równo', 'Włożyły je do skarbonki na rower', 'Oddały je Dziadziusiowi'),
+                correct: 0
+            },
+            {
+                q: 'W jaki sposób Lisa i Anna postanowiły uciec z domu, gdy uznały, że rodzice są niesprawiedliwi?',
+                options: new Array('Spakowały walizki, ale po drodze zjadły prowiant i wróciły na kolację', 'Wsiadły do pociągu w Wielkiej Wsi', 'Ukryły się w stogu siana na trzy dni'),
+                correct: 0
+            },
+            {
+                q: 'Co chłopcy podłożyli dziewczynkom do łóżka podczas nocowania na sianie, żeby je nastraszyć?',
+                options: new Array('Sztucznego ducha z prześcieradła i rzepy', 'Żywą żabę', 'Stary kożuch parobka Oskara'),
+                correct: 0
+            },
+            {
+                q: 'Jak nazywał się kot z Zagrody Północnej, którego dziewczynki ubierały w ubranka dla lalek?',
+                options: new Array('Måns', 'Pimpek', 'Tygrys'),
+                correct: 0
+            },
+            {
+                q: 'Co stało się z wodnym młynkiem, który zbudowali chłopcy w strumieniu?',
+                options: new Array('Porwała go wezbrana woda po ulewie', 'Zniszczył go baran Ulrik', 'Rozebrali go, by zrobić szałas'),
+                correct: 0
+            },
+            {
+                q: 'Jakie niezwykłe znalezisko chłopcy ukryli w „Skrzyni Mędrców” na wyspie?',
+                options: new Array('Ząb mleczny, stare monety i srebrny pierścionek', 'Złoty kompas kapitana', 'List napisany krwią'),
+                correct: 0
+            },
+            {
+                q: 'W jaki sposób dzieci z Bullerbyn pomagały Dziadziusiowi, gdy ten miał słaby wzrok?',
+                options: new Array('Czytały mu na głos gazetę', 'Pisały za niego listy do króla', 'Prowadzały go do sklepu w Wielkiej Wsi'),
+                correct: 0
+            },
+            {
+                q: 'Co dzieci musiały kupić w Wielkiej Wsi oprócz drożdży podczas słynnej wyprawy po zakupy?',
+                options: new Array('Kawałek kiełbasy „falukorv” i śledzie', 'Mąkę pszenną i masło', 'Cukier w kostkach i kawę'),
+                correct: 0
+            },
+            {
+                q: 'Dlaczego Agda i parobek Oskar o mało nie pokłócili się na śmierć przed Bożym Narodzeniem?',
+                options: new Array('O to, kto ma rację w sprawie przygotowań świątecznych i porządków', 'O to, kto zjadł ostatni piernik', 'O to, gdzie postawić choinkę'),
+                correct: 0
+            },
+            {
+                q: 'Co dzieci podarowały staruszce Kristin (Babci z chatki) na Gwiazdkę?',
+                options: new Array('Kosz ze świątecznym jedzeniem, kawą i ciepłą chustą', 'Nowego kota', 'Zegarek z kukułką'),
+                correct: 0
+            },
+            {
+                q: 'Jak nazywała się zabawa, w której dzieci chodziły z zawiązanymi oczami po lesie?',
+                options: new Array('Szukanie skarbu na ślepo', 'Ślepa babka w lesie', 'Wyprawa po omacku'),
+                correct: 0
+            },
+            {
+                q: 'Co zrobił Olle, kiedy jego młodsza siostra Kerstin zjadła robaka w ogrodzie?',
+                options: new Array('Przestraszył się i zawołał mamę, bo myślał, że Kerstin zachoruje', 'Sam też zjadł jednego na pokaz', 'Zaczął się śmiać i zapisał to w kronice'),
+                correct: 0
+            },
+            {
+                q: 'Jakie imię nadały dziewczynki małemu źrebakowi urodzonemu w Zagrodzie Środkowej?',
+                options: new Array('Lotta', 'Błyskawica', 'Klara'),
+                correct: 0
+            },
+            {
+                q: 'Co dzieci wrzucały do wody w Noc Świętojańską, aby wywróżyć sobie przyszłość?',
+                options: new Array('Wianki z siedmiu gatunków polnych kwiatów (wkładane też pod poduszkę)', 'Kamyki z napisanymi imionami', 'Łódeczki z kory sosnowej'),
+                correct: 0
+            },
+            {
+                q: 'Dlaczego Lasse udawał, że ma straszny ból brzucha pewnego dnia przed szkołą?',
+                options: new Array('Nie nauczył się wierszyka na pamięć', 'Chciał zostać w domu i bawić się z psem Svippem', 'Zjadł za dużo niedojrzałych jabłek'),
+                correct: 0
+            },
+            {
+                q: 'W jaki sposób dzieci z Bullerbyn świętowały Dzień Świętej Łucji (13 grudnia)?',
+                options: new Array('Lisa w białej sukni i wianku ze świecami budziła rodziców z kawą i bułeczkami', 'Paliły ognisko na wzgórzu za wsią', 'Przebierały się za gwiazdorów i chodziły po domach'),
+                correct: 0
+            },
+            {
+                q: 'Co Lasse znalazł na dnie jeziora, kiedy nurkował podczas kąpieli?',
+                options: new Array('Stary, zardzewiały klucz', 'Srebrną łyżeczkę', 'Muszlę z perłą'),
+                correct: 0
+            },
+            {
+                q: 'Kto wymyślił, by założyć w Bullerbyn własny cyrk w stodole?',
+                options: new Array('Lasse (jako dyrektor cyrku i siłacz)', 'Bosse', 'Britta'),
+                correct: 0
+            },
+            {
+                q: 'Jaką sztuczkę prezentował pies Svipp w cyrku dzieci z Bullerbyn?',
+                options: new Array('Skakał przez obręcz i służył na dwóch łapach', 'Liczył szczekaniem do dziesięciu', 'Tańczył walca z Lisą'),
+                correct: 0
+            },
+            {
+                q: 'Co dzieci robiły w szkole w Wielkiej Wsi podczas długiej przerwy zimą?',
+                options: new Array('Zjeżdżały na sankach i toczyły bitwy na śnieżki', 'Czytały bajki przy piecu', 'Uczyły się jazdy na nartach biegowych'),
+                correct: 0
+            },
+            {
+                q: 'Jaki napis dzieci umieściły na tabliczce przy „Domku na drzewie” (w starej lipie)?',
+                options: new Array('Wstęp surowo wzbroniony dla dorosłych', 'Klub Dzielnych Zbójców', 'Pałac Królewny Lisy'),
+                correct: 0
+            },
+            {
+                q: 'Co się stało, gdy Lisa i Anna bawiły się w „damy z miasta” i założyły długie suknie mam?',
+                options: new Array('Potknęły się o treny i wpadły prosto w błoto na podwórku', 'Zostały zaproszone na prawdziwy podwieczorek przez panią nauczycielkę', 'Wystraszyły kury, które uciekły do lasu'),
+                correct: 0
+            },
+            {
+                q: 'Czym zakończyła się wielka bitwa na śnieżki między chłopcami a dziewczynkami?',
+                options: new Array('Wspólnym piciem gorącego kakao i jedzeniem bułeczek u mamy Lisy', 'Zwycięstwem dziewczynek, które zdobyły fort chłopców', 'Interwencją parobka Oskara'),
+                correct: 0
             }
         );
 
         let isPausedForQuiz = false;
+        let rescueQuizActive = false;
+        let rescueCorrectAnswers = 0;
+        let rescueQuizUses = 0;
 
         function triggerQuiz() {
             isPausedForQuiz = true;
+            document.getElementById('quiz-mode-title').innerText = 'PYTANIE Z LEKTURY O DODATKOWE ŻYCIE!';
             const qObj = quizQuestions.at(Math.floor(Math.random() * quizQuestions.length));
             document.getElementById('quiz-question').innerText = qObj.q;
             const answersDiv = document.getElementById('quiz-answers');
@@ -735,6 +1043,72 @@
                     quizOverlay.style.display = 'none';
                     isPausedForQuiz = false;
                     requestAnimationFrame(update);
+                });
+                answersDiv.appendChild(btn);
+            }
+            quizOverlay.style.display = 'flex';
+        }
+
+        function triggerRescueQuiz() {
+            if (rescueQuizUses >= 3) {
+                rescueQuizActive = false;
+                isPausedForQuiz = false;
+                quizOverlay.style.display = 'none';
+                lives = 0;
+                showSeasonToast('❌ Wykorzystano wszystkie ratunkowe quizy!');
+                endGame();
+                return;
+            }
+
+            rescueQuizUses++;
+            rescueQuizActive = true;
+            rescueCorrectAnswers = 0;
+            isPausedForQuiz = true;
+            askRescueQuestion();
+        }
+
+        function askRescueQuestion() {
+            document.getElementById('quiz-mode-title').innerText = 'OSTATNIA SZANSA: ODPOWIEDZ POPRAWNIE NA 3 PYTANIA!';
+            document.getElementById('quiz-question').innerText = 'Pytanie ' + (rescueCorrectAnswers + 1) + ' z 3';
+
+            const qObj = quizQuestions.at(Math.floor(Math.random() * quizQuestions.length));
+            document.getElementById('quiz-question').innerText = 'Pytanie ' + (rescueCorrectAnswers + 1) + ' z 3 — ' + qObj.q;
+            const answersDiv = document.getElementById('quiz-answers');
+            answersDiv.innerHTML = '';
+
+            for (let i = 0; i < qObj.options.length; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-btn';
+                btn.type = 'button';
+                btn.innerText = qObj.options.at(i);
+                btn.addEventListener('click', function() {
+                    if (!rescueQuizActive) return;
+
+                    if (i !== qObj.correct) {
+                        rescueQuizActive = false;
+                        lives = 0;
+                        playSound('hit');
+                        quizOverlay.style.display = 'none';
+                        isPausedForQuiz = false;
+                        endGame();
+                        return;
+                    }
+
+                    rescueCorrectAnswers++;
+                    playSound('collect');
+
+                    if (rescueCorrectAnswers >= 3) {
+                        rescueQuizActive = false;
+                        lives = 1;
+                        quizOverlay.style.display = 'none';
+                        isPausedForQuiz = false;
+                        playSound('bonus');
+                        showSeasonToast('🦸 Uratowałeś wyprawę! Masz znowu 1 życie!');
+                        requestAnimationFrame(update);
+                    } else {
+                        showSeasonToast('✅ Dobrze! Jeszcze ' + (3 - rescueCorrectAnswers) + ' pytania!');
+                        askRescueQuestion();
+                    }
                 });
                 answersDiv.appendChild(btn);
             }
@@ -947,7 +1321,7 @@
             if (!gameRunning || isPausedForQuiz) return;
 
             frameCount++;
-            speedMultiplier = 1 + Math.floor(score / 120) * 0.12;
+            speedMultiplier = 1 + Math.floor(score / 100) * 0.12;
 
             // Zmiana pory roku co 150 punktów
             const newSeasonIndex = Math.floor(score / 150) % seasons.length;
@@ -967,7 +1341,7 @@
 
             for (let i = items.length - 1; i >= 0; i--) {
                 let item = items.at(i);
-                item.y += item.speed;
+                item.y += item.speed + (speedMultiplier - 1) * 0.35;
 
                 const hitMargin = 8;
                 if (
@@ -996,7 +1370,13 @@
                         lives--;
                         playSound('hit');
                         if (lives <= 0) {
-                            endGame();
+                            items.splice(i, 1);
+                            drawBackground();
+                            drawItems();
+                            drawPlayer();
+                            drawSnow();
+                            drawHUD();
+                            triggerRescueQuiz();
                             return;
                         }
                     }
@@ -1027,6 +1407,9 @@
             frameCount = 0;
             currentSeasonIndex = 0;
             isPausedForQuiz = false;
+            rescueQuizActive = false;
+            rescueCorrectAnswers = 0;
+            rescueQuizUses = 0;
             player.x = canvas.width / 2 - player.width / 2;
             player.dx = 0;
             gameRunning = true;
@@ -1039,6 +1422,7 @@
         }
 
         function endGame() {
+            rescueQuizActive = false;
             gameRunning = false;
             playSound('gameover');
 
